@@ -1,0 +1,1185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华为韬/τ定律半导体产业链深度分析</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #657180;
+      --line: #dde3ea;
+      --navy: #16324f;
+      --red: #c73b43;
+      --green: #1d7a63;
+      --blue: #276fbf;
+      --gold: #a76b18;
+      --cyan: #0b7285;
+      --soft-red: #fff0f1;
+      --soft-blue: #eef6ff;
+      --soft-green: #edf8f4;
+      --soft-gold: #fff8e8;
+      --soft-cyan: #eaf8fb;
+      --shadow: 0 12px 30px rgba(24, 35, 52, .08);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 18px 14px 42px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: -18px -14px 14px;
+      border-bottom: 1px solid rgba(221, 227, 234, .92);
+      background: rgba(244, 245, 247, .92);
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: #344252;
+      font-size: 13px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(24, 35, 52, .04);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+    .hero-main, .panel, .note-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .hero-main {
+      min-height: 500px;
+      padding: 26px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--green), var(--blue));
+    }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      max-width: 900px;
+      font-size: 42px;
+      line-height: 1.08;
+      color: #101820;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .lead {
+      max-width: 830px;
+      margin: 14px 0 0;
+      color: #4e5b68;
+      line-height: 1.72;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-self: end;
+    }
+    .hero-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfcfe;
+      min-height: 118px;
+      min-width: 0;
+    }
+    .hero-card strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .hero-card span { color: var(--muted); line-height: 1.48; font-size: 13px; }
+    .formula-board {
+      min-height: 500px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: stretch;
+    }
+    .formula {
+      border-radius: var(--radius);
+      background: #102033;
+      color: #fff;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .formula-title { color: #cad6e3; font-size: 13px; }
+    .tau {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1.1;
+    }
+    .tau small { color: #9fb2c9; font-size: 15px; font-weight: 600; }
+    .formula p { margin: 0; color: #dce6ef; line-height: 1.62; }
+    p, span, b, strong, td, th, h2, h3, .value, .stage-logic, .stage-companies {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .vector-map {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .vector {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fff;
+    }
+    .vector b { display: block; margin-bottom: 6px; }
+    .vector span { color: var(--muted); font-size: 13px; line-height: 1.48; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #3e4a56;
+      font-size: 13px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      min-height: 132px;
+    }
+    .kpi .label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .kpi .value { font-size: 22px; font-weight: 800; line-height: 1.18; color: var(--navy); }
+    .kpi .sub { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.48; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .panel {
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    .hint { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .dense-text { color: #4a5663; line-height: 1.74; margin: 0; }
+    .dense-text + .dense-text { margin-top: 9px; }
+    .split-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+    .summary-block {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #fbfcfe;
+    }
+    .summary-block ul { margin: 8px 0 0; padding-left: 18px; color: #4a5663; line-height: 1.7; }
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 10px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+    .time {
+      border-radius: var(--radius);
+      padding: 8px;
+      background: var(--soft-blue);
+      color: #1f5d9e;
+      font-weight: 800;
+      text-align: center;
+      font-size: 13px;
+    }
+    .timeline-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: #fff;
+    }
+    .timeline-card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+    .chain {
+      display: grid;
+      gap: 9px;
+    }
+    .chain-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 170px;
+      gap: 9px;
+      align-items: stretch;
+    }
+    .stage-name {
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--navy);
+      padding: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      min-height: 58px;
+    }
+    .stage-logic, .stage-companies {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px;
+      background: #fff;
+      color: #46515f;
+      line-height: 1.48;
+      font-size: 13px;
+    }
+    .stage-companies {
+      background: #fbfcfe;
+      color: #27313d;
+      font-weight: 700;
+    }
+    .impact-card {
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 13px;
+      background: #fff;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      min-height: 188px;
+    }
+    .impact-card.red { border-top-color: var(--red); }
+    .impact-card.green { border-top-color: var(--green); }
+    .impact-card.gold { border-top-color: var(--gold); }
+    .impact-card p { margin: 0; color: var(--muted); line-height: 1.62; font-size: 13px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .segmented {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f8fafc;
+      overflow-x: auto;
+    }
+    button {
+      font-family: inherit;
+      border: 0;
+      cursor: pointer;
+      letter-spacing: 0;
+    }
+    .segmented button {
+      min-height: 32px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #3b4652;
+      background: transparent;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .segmented button.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .search {
+      flex: 1;
+      min-width: 220px;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.46;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: #4e5b68;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fbff; }
+    .company {
+      font-weight: 800;
+      color: #101820;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      min-height: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #485460;
+      font-size: 12px;
+      margin: 2px 4px 2px 0;
+      white-space: nowrap;
+    }
+    .badge.red { background: var(--soft-red); color: #9d2f36; border-color: #ffd5d8; }
+    .badge.green { background: var(--soft-green); color: #156c58; border-color: #ccefe3; }
+    .badge.blue { background: var(--soft-blue); color: #225e9a; border-color: #d2e8ff; }
+    .badge.gold { background: var(--soft-gold); color: #815012; border-color: #ffe5a8; }
+    .score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .score-bar {
+      width: 78px;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e9eef4;
+    }
+    .score-bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+    }
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .risk {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 12px;
+    }
+    .risk b { display: block; margin-bottom: 6px; }
+    .risk p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .source {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px;
+      background: #fff;
+      min-height: 112px;
+    }
+    .source b { display: block; margin-bottom: 6px; }
+    .source p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.52; }
+    .footnote {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    .svg-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      overflow: hidden;
+    }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+
+    @media (max-width: 1080px) {
+      .hero, .grid-2, .split-summary { grid-template-columns: 1fr; }
+      .kpis, .risk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .source-grid, .grid-3 { grid-template-columns: 1fr; }
+      .chain-row { grid-template-columns: 1fr; }
+      .hero-main, .formula-board { min-height: auto; }
+    }
+    @media (max-width: 680px) {
+      .shell { padding: 12px 8px 30px; }
+      .topbar { margin: -12px -8px 12px; }
+      .topbar-inner { padding: 8px; }
+      .hero-main, .formula-board, .panel { padding: 13px; }
+      h1 {
+        font-size: 28px;
+        line-height: 1.14;
+        word-break: break-all;
+      }
+      .lead { font-size: 15px; }
+      .hero-grid, .kpis, .vector-map, .risk-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .tau { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="页面导航">
+    <div class="topbar-inner">
+      <a class="nav-pill" href="#definition">定律定义</a>
+      <a class="nav-pill" href="#impact">中外影响</a>
+      <a class="nav-pill" href="#chain">产业链全景</a>
+      <a class="nav-pill" href="#beneficiaries">受益企业</a>
+      <a class="nav-pill" href="#risks">边界与风险</a>
+      <a class="nav-pill" href="#sources">资料来源</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section class="hero" id="definition">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow">公开资料版 | 更新时间：2026-05-25 22:38 CST</div>
+          <h1>华为“韬/τ定律”：从追逐纳米节点，转向压缩系统时延的半导体竞争</h1>
+          <p class="lead">
+            华为在 IEEE ISCAS 2026 发布的韬定律，把核心变量从晶体管密度的单点缩放，改写为“器件、电路、芯片、系统”协同降低时延 τ。它不是宣布已经量产某个先进制程，而是提出一条面向 2031 年的技术路线：用等效栅长缩短、互连寄生降低、逻辑折叠、先进封装和灵衢总线等方法，继续提升 PPAC（性能、功耗、面积、成本）。
+          </p>
+          <div class="tags">
+            <span class="tag">核心：τ = time delay</span>
+            <span class="tag">方向：系统级 scaling</span>
+            <span class="tag">抓手：EDA + 制造 + 封装 + 互连</span>
+            <span class="tag">性质：路线图与产业动员信号</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-card">
+            <strong>2031</strong>
+            <span>华为公开表述的关键目标年份：通过多维协同实现 1.4nm 级别的性能推进。这里更准确的理解是“等效性能/PPAC 路径”，不是简单等同于 1.4nm EUV 工艺量产。</span>
+          </div>
+          <div class="hero-card">
+            <strong>5 层</strong>
+            <span>器件、工艺/制造、电路、芯片/封装、系统互连共同降低 τ，产业链受益面会比单一先进节点更宽。</span>
+          </div>
+          <div class="hero-card">
+            <strong>3D</strong>
+            <span>逻辑折叠、chiplet、2.5D/3D、混合键合、热管理和高速互连成为关键增量，不再只是封测后段配套。</span>
+          </div>
+          <div class="hero-card">
+            <strong>国产化</strong>
+            <span>中国半导体的机会在于把被限制的前沿光刻路径，部分转化为可持续迭代的系统工程和供应链工程。</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="formula-board hero-main">
+        <div class="formula">
+          <div class="formula-title">一个更贴近产业链的表达</div>
+          <div class="tau">τ ↓ <small>= 器件速度 + 互连 RC + 封装距离 + 系统调度共同优化</small></div>
+          <p>
+            摩尔定律强调单位面积晶体管数量提升。韬定律的产业含义是：即使最先进光刻受限，仍可通过缩短信号路径、降低寄生参数、提高封装密度、减少跨芯片/跨板通信开销，继续改善有效算力。
+          </p>
+        </div>
+        <div class="vector-map">
+          <div class="vector"><b>器件与制造</b><span>FinFET/GAA、应力工程、金属互连、低 k 材料、良率控制，决定单个晶体管和局部互连的基础 τ。</span></div>
+          <div class="vector"><b>电路与 EDA</b><span>时序收敛、寄生抽取、布局布线、功耗完整性、3DIC signoff，决定设计能否把理论收益落地。</span></div>
+          <div class="vector"><b>先进封装</b><span>把多个 die 更近地放在一起，借 2.5D/3D、硅中介层、RDL、混合键合缩短互连距离。</span></div>
+          <div class="vector"><b>系统互连</b><span>服务器、集群、存储和网络的总线/互连效率，决定芯片外部的数据搬运成本。</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kpis">
+      <article class="kpi">
+        <div class="label">对中国的主线</div>
+        <div class="value">“绕开”不是替代 EUV，而是降低对单一路径的依赖</div>
+        <div class="sub">先进制程仍重要，但投资与研发重心会更均衡地投向 EDA、先进封装、设备材料和系统工程。</div>
+      </article>
+      <article class="kpi">
+        <div class="label">对全球的主线</div>
+        <div class="value">节点竞赛进入 PPAC + 系统架构竞赛</div>
+        <div class="sub">TSMC、Intel、Samsung、ASE/Amkor、Synopsys/Cadence 等全球龙头同样站在这个方向上。</div>
+      </article>
+      <article class="kpi">
+        <div class="label">最直接受益环节</div>
+        <div class="value">先进封装、EDA、设备材料、互连</div>
+        <div class="sub">这些环节直接参与缩短 τ，是路线图从论文变成产品的关键抓手。</div>
+      </article>
+      <article class="kpi">
+        <div class="label">最大约束</div>
+        <div class="value">良率、热、功耗、生态和标准</div>
+        <div class="sub">3D/多芯片方案会把设计复杂度和制造良率压力同步放大，不能只看概念弹性。</div>
+      </article>
+    </section>
+
+    <section class="grid-2" id="impact">
+      <div class="panel">
+        <div class="section-head">
+          <h2>对中国半导体的影响</h2>
+          <span class="hint">产业政策与企业研发的共同语言</span>
+        </div>
+        <div class="split-summary">
+          <div class="summary-block">
+            <h3>一、把受限点从“不可得”变成“可分解”</h3>
+            <p class="dense-text">EUV、先进 GPU、HBM 和高端 EDA 的外部限制仍然存在。韬定律的意义在于把“先进算力”拆成更多可攻关的变量：寄生电阻电容、布线长度、封装互连、内存墙、集群互连、编译调度和系统软件。每个变量都对应一批本土供应商和工程迭代空间。</p>
+          </div>
+          <div class="summary-block">
+            <h3>二、倒逼从单点替代走向全链协同</h3>
+            <p class="dense-text">如果目标是降低 τ，设计公司不能只交给晶圆厂，封测厂不能只做传统封装，设备材料也不能只替代低端耗材。产业链需要同步定义 PDK、封装设计套件、热/力/电协同仿真、测试方案和系统互连协议。</p>
+          </div>
+          <div class="summary-block">
+            <h3>三、提高成熟制程和特色工艺的战略价值</h3>
+            <p class="dense-text">在部分场景中，性能不只由最小线宽决定。成熟或准先进节点配合 chiplet、专用加速器、近存/存算架构和高带宽封装，也能形成可用算力。这会提升中芯、华虹、晶合集成等制造平台的工艺组合价值。</p>
+          </div>
+          <div class="summary-block">
+            <h3>四、让华为生态成为需求牵引者</h3>
+            <p class="dense-text">华为拥有终端、通信、云、AI 服务器、操作系统和开发者生态，具备把芯片路线拉到系统级验证的能力。若 Ascend、鲲鹏、鸿蒙、欧拉、昇腾云等需求持续放量，供应链企业会获得更明确的产品定义。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>对全球半导体的影响</h2>
+          <span class="hint">不是中国独有方向，而是全球共振方向</span>
+        </div>
+        <div class="grid-2">
+          <div class="impact-card red">
+            <h3>先进节点不再是唯一叙事</h3>
+            <p>全球龙头早已把 chiplet、3DFabric、Foveros、CoWoS、HBM、CXL、UCIe 作为后摩尔时代的主线。华为把这一趋势用“τ”统一表达，会强化市场对先进封装和系统互连的定价。</p>
+          </div>
+          <div class="impact-card green">
+            <h3>出口管制的边界更复杂</h3>
+            <p>如果有效性能来自架构、封装、互连和软件协同，单靠限制某一类先进制程设备或单芯片峰值算力，难以完全限制系统级算力提升。监管口径可能继续向设备、EDA、封装、HBM 和云端能力扩展。</p>
+          </div>
+          <div class="impact-card gold">
+            <h3>国际标准竞争加速</h3>
+            <p>UCIe、CXL、OCP 等开放生态会继续推进。中国若形成自己的系统互连与封装生态，全球产业可能出现“标准并行”：全球客户要在开放互操作和本土供应链安全之间做权衡。</p>
+          </div>
+          <div class="impact-card">
+            <h3>全球供应商仍会受益</h3>
+            <p>ASML、Applied Materials、Lam、KLA、Besi、Cadence、Synopsys、ASE、Amkor 等公司掌握关键工具链。韬定律不会削弱先进工具的重要性，只会让工具需求从前道延展到封装、测试和系统验证。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>从摩尔定律到韬定律：竞争变量迁移</h2>
+        <span class="hint">理解受益环节的关键</span>
+      </div>
+      <div class="svg-wrap" aria-label="韬定律产业链逻辑图">
+        <svg viewBox="0 0 1160 430" role="img">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#c73b43"/>
+              <stop offset=".35" stop-color="#a76b18"/>
+              <stop offset=".7" stop-color="#1d7a63"/>
+              <stop offset="1" stop-color="#276fbf"/>
+            </linearGradient>
+            <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#17202a" flood-opacity=".12"/>
+            </filter>
+          </defs>
+          <rect width="1160" height="430" fill="#fbfcfe"/>
+          <text x="38" y="44" fill="#17202a" font-size="25" font-weight="800">竞争变量迁移</text>
+          <text x="38" y="74" fill="#657180" font-size="14">韬定律不是否定摩尔定律，而是把 scaling 从二维晶体管密度扩展为全栈时延优化。</text>
+
+          <rect x="38" y="110" width="300" height="220" rx="8" fill="#ffffff" stroke="#dde3ea" filter="url(#shadow)"/>
+          <text x="60" y="146" fill="#16324f" font-size="20" font-weight="800">摩尔定律主线</text>
+          <text x="60" y="184" fill="#46515f" font-size="14">单位面积晶体管数 ↑</text>
+          <text x="60" y="214" fill="#46515f" font-size="14">线宽缩小、EUV、良率爬坡</text>
+          <text x="60" y="244" fill="#46515f" font-size="14">价值集中在先进制程和设备</text>
+          <text x="60" y="288" fill="#c73b43" font-size="42" font-weight="800">nm ↓</text>
+
+          <path d="M380 220 C450 160, 520 160, 590 220 C520 280, 450 280, 380 220Z" fill="url(#g1)" opacity=".94"/>
+          <text x="462" y="214" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">PPAC</text>
+          <text x="462" y="241" fill="#fff" font-size="13" text-anchor="middle">性能 / 功耗 / 面积 / 成本</text>
+
+          <rect x="624" y="110" width="498" height="220" rx="8" fill="#ffffff" stroke="#dde3ea" filter="url(#shadow)"/>
+          <text x="648" y="146" fill="#16324f" font-size="20" font-weight="800">韬定律主线</text>
+          <text x="648" y="184" fill="#46515f" font-size="14">端到端时延 τ ↓</text>
+          <text x="648" y="214" fill="#46515f" font-size="14">器件 + 互连 + 电路 + 封装 + 系统协同</text>
+          <text x="648" y="244" fill="#46515f" font-size="14">价值扩散到 EDA、封装、材料、测试、网络与软件</text>
+          <text x="648" y="288" fill="#1d7a63" font-size="42" font-weight="800">τ ↓</text>
+
+          <g fill="#ffffff" stroke="#dde3ea">
+            <rect x="76" y="360" width="120" height="36" rx="18"/>
+            <rect x="224" y="360" width="120" height="36" rx="18"/>
+            <rect x="638" y="360" width="120" height="36" rx="18"/>
+            <rect x="786" y="360" width="120" height="36" rx="18"/>
+            <rect x="934" y="360" width="142" height="36" rx="18"/>
+          </g>
+          <g fill="#344252" font-size="13" font-weight="700" text-anchor="middle">
+            <text x="136" y="383">先进制程</text>
+            <text x="284" y="383">EUV/良率</text>
+            <text x="698" y="383">EDA Signoff</text>
+            <text x="846" y="383">Chiplet/3D</text>
+            <text x="1005" y="383">系统互连/软件</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="panel" id="chain">
+      <div class="section-head">
+        <h2>全产业链受益地图</h2>
+        <span class="hint">按“降低 τ”的必要性排序</span>
+      </div>
+      <div class="chain">
+        <div class="chain-row">
+          <div class="stage-name">1. 架构/IP/EDA</div>
+          <div class="stage-logic">韬定律首先是设计范式变化：多 die 划分、时钟/功耗域、寄生参数抽取、3D 堆叠、热应力、封装内互连都要在设计阶段一起收敛。没有 EDA 工具链，系统级 τ 只能停留在概念。</div>
+          <div class="stage-companies">华大九天、概伦电子、芯和半导体、广立微、芯原股份</div>
+        </div>
+        <div class="chain-row">
+          <div class="stage-name">2. 晶圆制造</div>
+          <div class="stage-logic">器件速度、互连 RC、良率和工艺组合仍是底座。中高端逻辑、特色工艺、存储和硅光/射频等平台，都会围绕低时延和低功耗做工艺协同。</div>
+          <div class="stage-companies">中芯国际、华虹公司、晶合集成、长江存储、长鑫存储</div>
+        </div>
+        <div class="chain-row">
+          <div class="stage-name">3. 先进封装</div>
+          <div class="stage-logic">Chiplet、2.5D/3D、RDL、硅中介层、TSV、混合键合能显著缩短信号路径，是韬定律最直接的工程抓手之一。封测企业从“后段加工”升级为系统性能共同定义者。</div>
+          <div class="stage-companies">长电科技、通富微电、华天科技、甬矽电子、晶方科技</div>
+        </div>
+        <div class="chain-row">
+          <div class="stage-name">4. 设备</div>
+          <div class="stage-logic">前道刻蚀/沉积/清洗/CMP/涂胶显影与后道键合/量测/测试需求同步增加。先进封装越复杂，对薄膜均匀性、界面洁净度、翘曲控制和可靠性测试越敏感。</div>
+          <div class="stage-companies">北方华创、中微公司、拓荆科技、盛美上海、华海清科、芯源微</div>
+        </div>
+        <div class="chain-row">
+          <div class="stage-name">5. 材料/基板</div>
+          <div class="stage-logic">低阻互连、低损耗基板、CMP 抛光液、靶材、前驱体、电子特气、硅片和 ABF/BT 类载板决定工艺窗口与封装可靠性，是国产化中最容易被忽视但最关键的供给约束。</div>
+          <div class="stage-companies">安集科技、江丰电子、沪硅产业、上海新阳、雅克科技、深南电路、兴森科技、生益科技</div>
+        </div>
+        <div class="chain-row">
+          <div class="stage-name">6. 存储/互连/系统</div>
+          <div class="stage-logic">AI 算力瓶颈常在数据搬运。HBM/DDR、CXL、以太网/光模块、服务器背板、散热、电源和系统软件共同决定芯片外 τ，灵衢类总线的价值也在这里体现。</div>
+          <div class="stage-companies">澜起科技、兆易创新、中际旭创、新易盛、天孚通信、光迅科技、沪电股份、中石科技</div>
+        </div>
+      </div>
+      <p class="footnote">注：上表“受益”指产业需求与技术路线的方向性匹配，不构成投资建议；未上市或未直接交易的主体用于说明产业位置。</p>
+    </section>
+
+    <section class="panel" id="beneficiaries">
+      <div class="section-head">
+        <h2>受益企业矩阵</h2>
+        <span class="hint">可筛选，评分表示与韬定律的相关强度</span>
+      </div>
+      <div class="controls">
+        <div class="segmented" aria-label="产业链筛选">
+          <button class="active" data-filter="all">全部</button>
+          <button data-filter="EDA/IP">EDA/IP</button>
+          <button data-filter="制造">制造</button>
+          <button data-filter="先进封装">先进封装</button>
+          <button data-filter="设备">设备</button>
+          <button data-filter="材料/基板">材料/基板</button>
+          <button data-filter="存储/互连">存储/互连</button>
+          <button data-filter="全球">全球</button>
+        </div>
+        <input class="search" id="companySearch" type="search" placeholder="搜索公司、环节、理由">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:190px">企业/主体</th>
+              <th style="width:120px">环节</th>
+              <th style="width:170px">韬定律映射</th>
+              <th>受益理由</th>
+              <th style="width:210px">关键观察指标</th>
+              <th style="width:120px">强度</th>
+            </tr>
+          </thead>
+          <tbody id="beneficiaryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>时间线与验证框架</h2>
+        <span class="hint">把概念落到可跟踪的信号</span>
+      </div>
+      <div class="grid-2">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="time">2026-2027</div>
+            <div class="timeline-card"><h3>概念验证和生态动员</h3><p>重点看华为是否披露更细的 EDA/封装/系统互连工具链，国内封装厂是否出现面向 AI/算力的 2.5D/3D 产线扩产，设备材料是否进入联合验证。</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">2028-2029</div>
+            <div class="timeline-card"><h3>工程化爬坡</h3><p>重点看多 die 良率、封装成本、热设计功耗、AI 服务器集群稳定性，以及国产 EDA 对复杂 SoC/3DIC 的 signoff 覆盖率。</p></div>
+          </div>
+          <div class="timeline-item">
+            <div class="time">2030-2031</div>
+            <div class="timeline-card"><h3>等效先进节点能力兑现</h3><p>重点看华为所说 1.4nm 级别推进是否以量产产品体现：能效、吞吐、成本、生态软件兼容和供应链可复制性都要达标。</p></div>
+          </div>
+        </div>
+        <div class="note-box" style="padding:14px">
+          <h3>怎样判断韬定律真的改变产业链？</h3>
+          <p class="dense-text">第一，看资本开支是否从传统前道单点扩产，转向先进封装、量测测试、EDA 工具、热管理和系统互连的组合投入。</p>
+          <p class="dense-text">第二，看华为生态是否把设计规则和产品订单下沉到供应链：共同定义封装设计套件、测试规范、良率指标和系统接口。</p>
+          <p class="dense-text">第三，看“性能提升”是否能在真实业务负载中体现，而不是只在单项 benchmark 或论文指标中体现。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="risks">
+      <div class="section-head">
+        <h2>边界、误区与风险</h2>
+        <span class="hint">避免把产业路线误读成短线题材</span>
+      </div>
+      <div class="risk-grid">
+        <div class="risk"><b>误区一：等同于 1.4nm 量产</b><p>韬定律是系统级 scaling 叙事，不能直接推出华为已经突破 1.4nm 制程或 EUV。正确理解是“等效 PPAC 推进路径”。</p></div>
+        <div class="risk"><b>误区二：先进封装可以替代前道</b><p>封装能缩短互连并提高集成度，但基础晶体管、SRAM 密度、良率和功耗仍取决于前道制造能力。</p></div>
+        <div class="risk"><b>误区三：所有国产链都同等受益</b><p>真正受益的是能进入高端验证、承担联合开发、具备量产一致性的企业。低端替代和概念关联的弹性会明显分化。</p></div>
+        <div class="risk"><b>误区四：忽视生态成本</b><p>多 die 和系统互连会提高软件、编译器、驱动、调度和可靠性复杂度。没有生态，硬件路线很难形成规模经济。</p></div>
+      </div>
+    </section>
+
+    <section class="panel" id="sources">
+      <div class="section-head">
+        <h2>资料来源与证据等级</h2>
+        <span class="hint">截至 2026-05-25 的公开资料</span>
+      </div>
+      <div class="source-grid">
+        <div class="source"><b><a href="https://www.huawei.com/cn/news/2026/5/ieee-iscas-tau-scaling" target="_blank" rel="noopener">华为：IEEE ISCAS 2026 韬定律新闻稿</a></b><p>用于确认韬定律的提出主体、技术方向、2031 目标和“器件到系统”全栈优化表述。证据等级：核心一手资料。</p></div>
+        <div class="source"><b><a href="https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm" target="_blank" rel="noopener">TSMC 3DFabric</a></b><p>用于说明全球晶圆代工龙头已经把 2.5D/3D、chiplet 和系统级集成作为后摩尔路线。证据等级：全球龙头一手资料。</p></div>
+        <div class="source"><b><a href="https://www.semi.org/en/technology-trends/topic/advanced-packaging" target="_blank" rel="noopener">SEMI Advanced Packaging</a></b><p>用于确认先进封装是行业共识方向，且牵引设备、材料、测试和制造协同。证据等级：行业组织资料。</p></div>
+        <div class="source"><b><a href="https://www.wsts.org/76/Recent-News-Release" target="_blank" rel="noopener">WSTS 半导体市场预测</a></b><p>用于确认全球半导体需求仍受 AI、存储和先进计算拉动，韬定律处在更大的算力需求背景下。证据等级：行业统计资料。</p></div>
+        <div class="source"><b><a href="https://www.bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military" target="_blank" rel="noopener">美国 BIS 先进计算出口管制</a></b><p>用于说明中国先进算力路线受到外部限制，韬定律的产业意义与供应链安全相关。证据等级：政策一手资料。</p></div>
+        <div class="source"><b><a href="https://www.uciexpress.org/ucie-resources" target="_blank" rel="noopener">UCIe Chiplet 标准</a></b><p>用于说明 chiplet 互连标准化是全球共同方向。证据等级：标准组织资料。</p></div>
+        <div class="source"><b><a href="https://computeexpresslink.org/" target="_blank" rel="noopener">CXL Consortium</a></b><p>用于说明内存/加速器互连和系统级数据搬运正在成为计算平台关键变量。证据等级：标准组织资料。</p></div>
+        <div class="source"><b>中国上市公司公告与官网</b><p>华大九天、概伦电子、中芯国际、华虹、长电科技、通富微电、北方华创、中微、拓荆、安集、江丰、沪硅等公司公开披露用于主营业务归类。证据等级：企业一手资料。</p></div>
+        <div class="source"><b>分析口径</b><p>本页把“受益”定义为技术路线和需求结构匹配，不等同于收入立即兑现或股价上涨。产业链名单用于研究框架，不构成证券投资建议。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const beneficiaries = [
+      {
+        name: "华为海思 / 昇腾 / 鲲鹏",
+        market: "未上市",
+        category: "EDA/IP",
+        mapping: ["系统定义者", "架构牵引"],
+        reason: "韬定律由华为提出，海思与昇腾/鲲鹏生态最可能承担架构验证、芯片划分、系统互连和软件协同，是需求和规则的源头。",
+        metrics: "Ascend 新品节奏、AI 集群交付、开发者生态、灵衢互连落地范围",
+        score: 5
+      },
+      {
+        name: "华大九天",
+        market: "A股",
+        category: "EDA/IP",
+        mapping: ["EDA", "时序/仿真"],
+        reason: "系统级 τ 优化需要国产 EDA 覆盖模拟、数字、封装和 signoff。国产替代和复杂设计协同都会提高 EDA 工具链战略地位。",
+        metrics: "数字全流程覆盖、3DIC/先进封装工具、头部客户验证进展",
+        score: 5
+      },
+      {
+        name: "概伦电子",
+        market: "A股",
+        category: "EDA/IP",
+        mapping: ["器件建模", "良率/仿真"],
+        reason: "器件建模、工艺平台建模和电路仿真直接关系寄生参数与时序准确性，是降低 τ 的基础数据层。",
+        metrics: "模型库覆盖、头部晶圆厂合作、Signoff 级工具放量",
+        score: 4
+      },
+      {
+        name: "芯和半导体",
+        market: "未上市",
+        category: "EDA/IP",
+        mapping: ["3DIC", "封装 EDA"],
+        reason: "多 die、封装内互连、热/电磁/应力协同仿真是韬定律落地的高弹性环节，封装 EDA 重要性上升。",
+        metrics: "先进封装 EDA 客户、硅中介层/Chiplet 项目、与封测厂联合方案",
+        score: 4
+      },
+      {
+        name: "芯原股份",
+        market: "A股",
+        category: "EDA/IP",
+        mapping: ["IP", "Chiplet 设计服务"],
+        reason: "Chiplet 化会提高可复用 IP、接口 IP、设计服务和 SoC 集成需求。芯原的 IP 与定制服务与该趋势匹配。",
+        metrics: "接口 IP、AI/视频/互连 IP、Chiplet 平台项目",
+        score: 4
+      },
+      {
+        name: "中芯国际",
+        market: "A/H股",
+        category: "制造",
+        mapping: ["逻辑制造", "准先进节点"],
+        reason: "中国高端逻辑制造的核心平台。即便韬定律强调系统级优化，底层器件、互连 RC、良率和产能仍由晶圆制造决定。",
+        metrics: "先进节点良率、产能利用率、国产设备材料验证、资本开支结构",
+        score: 5
+      },
+      {
+        name: "华虹公司",
+        market: "A/H股",
+        category: "制造",
+        mapping: ["特色工艺", "功率/MCU/模拟"],
+        reason: "系统级芯片需要大量电源管理、模拟、嵌入式存储、射频和特色工艺配套，韬定律不会只拉动先进逻辑。",
+        metrics: "12英寸产能、特色工艺平台、车规/工业/功率客户",
+        score: 4
+      },
+      {
+        name: "晶合集成",
+        market: "A股",
+        category: "制造",
+        mapping: ["显示/特色工艺", "成熟制程"],
+        reason: "成熟与特色制程在系统级方案中承担显示驱动、控制、传感和部分逻辑配套，受益于国产供应链完整性提升。",
+        metrics: "特色平台拓展、产能利用率、客户结构升级",
+        score: 3
+      },
+      {
+        name: "长江存储 / 长鑫存储",
+        market: "未上市",
+        category: "存储/互连",
+        mapping: ["NAND/DRAM", "内存墙"],
+        reason: "AI 和高性能计算的 τ 很大部分来自数据搬运。国产存储能力越强，系统级算力自主性越高。",
+        metrics: "DRAM/NAND 代际进展、HBM 或高带宽内存布局、服务器客户",
+        score: 5
+      },
+      {
+        name: "长电科技",
+        market: "A股",
+        category: "先进封装",
+        mapping: ["2.5D/3D", "系统级封装"],
+        reason: "先进封装是缩短 die 间距离、提高带宽和降低功耗的关键环节。长电具备国际化封测能力，直接受益于 chiplet 和高性能封装需求。",
+        metrics: "先进封装收入占比、HPC/AI 客户、2.5D/3D 产能和良率",
+        score: 5
+      },
+      {
+        name: "通富微电",
+        market: "A股",
+        category: "先进封装",
+        mapping: ["高性能封装", "大客户协同"],
+        reason: "CPU/GPU/AI 芯片封测对高密度互连和可靠性要求高。通富在高性能计算封装领域具备客户基础。",
+        metrics: "高性能计算封装收入、先进封装扩产、头部客户订单",
+        score: 5
+      },
+      {
+        name: "华天科技",
+        market: "A股",
+        category: "先进封装",
+        mapping: ["封测平台", "SiP/WLP"],
+        reason: "封测产能和工艺平台是国产算力芯片规模化的必要条件，韬定律会抬高封装工艺能力的产业权重。",
+        metrics: "先进封装产能、毛利率、汽车/计算客户渗透",
+        score: 4
+      },
+      {
+        name: "甬矽电子",
+        market: "A股",
+        category: "先进封装",
+        mapping: ["高端封测", "系统级封装"],
+        reason: "AI、射频、存储和高端 SoC 封测需求增长，对本土封测产线与客户认证形成拉动。",
+        metrics: "高端封测客户、产能利用率、先进封装项目",
+        score: 3
+      },
+      {
+        name: "北方华创",
+        market: "A股",
+        category: "设备",
+        mapping: ["刻蚀/薄膜/清洗", "国产设备底座"],
+        reason: "降低 τ 需要更好的互连、薄膜、刻蚀和洁净度控制。国产前道设备平台是制造自主和先进封装扩产的基础。",
+        metrics: "刻蚀/沉积设备订单、先进客户验证、零部件国产化",
+        score: 5
+      },
+      {
+        name: "中微公司",
+        market: "A股",
+        category: "设备",
+        mapping: ["刻蚀", "先进工艺"],
+        reason: "刻蚀是先进逻辑和先进封装结构成形的核心工艺之一，随工艺复杂度提升而受益。",
+        metrics: "CCP/ICP 刻蚀机验证、先进节点订单、海外/国内客户扩展",
+        score: 5
+      },
+      {
+        name: "拓荆科技",
+        market: "A股",
+        category: "设备",
+        mapping: ["PECVD/ALD", "薄膜沉积"],
+        reason: "低 k、阻挡层、介质层和先进封装薄膜决定互连性能与可靠性，沉积设备需求与复杂度上升。",
+        metrics: "PECVD/ALD/SACVD 出货、客户验证、先进封装应用",
+        score: 4
+      },
+      {
+        name: "盛美上海",
+        market: "A股",
+        category: "设备",
+        mapping: ["清洗/电镀", "先进封装"],
+        reason: "3D 和高密度封装对界面洁净度、电镀和湿法工艺要求更高，清洗设备在良率中重要性提升。",
+        metrics: "清洗设备订单、先进封装客户、海外收入",
+        score: 4
+      },
+      {
+        name: "华海清科",
+        market: "A股",
+        category: "设备",
+        mapping: ["CMP", "平坦化"],
+        reason: "多层互连和先进封装都依赖 CMP 平坦化。互连层数和结构复杂度提升，带来设备与工艺耗材机会。",
+        metrics: "CMP 设备订单、12英寸客户、先进封装应用",
+        score: 4
+      },
+      {
+        name: "芯源微",
+        market: "A股",
+        category: "设备",
+        mapping: ["涂胶显影", "先进封装设备"],
+        reason: "先进封装和前道图形化都需要涂胶显影等工艺设备，国产设备验证空间增加。",
+        metrics: "前道设备验证、先进封装订单、客户集中度",
+        score: 3
+      },
+      {
+        name: "安集科技",
+        market: "A股",
+        category: "材料/基板",
+        mapping: ["CMP 抛光液", "关键耗材"],
+        reason: "互连层和先进封装的平坦化离不开 CMP 材料，国产材料进入先进客户供应链后弹性较高。",
+        metrics: "CMP 抛光液品类、先进制程客户、功能性湿电子化学品",
+        score: 5
+      },
+      {
+        name: "江丰电子",
+        market: "A股",
+        category: "材料/基板",
+        mapping: ["高纯靶材", "互连材料"],
+        reason: "金属互连和薄膜制程依赖高纯溅射靶材，国产化和先进工艺验证提升需求确定性。",
+        metrics: "高端靶材客户、钽/铜/铝等品类、先进制程认证",
+        score: 4
+      },
+      {
+        name: "沪硅产业",
+        market: "A股",
+        category: "材料/基板",
+        mapping: ["300mm 硅片", "制造底座"],
+        reason: "晶圆制造扩产和工艺验证离不开大硅片。韬定律带来的制造与封装协同仍以高质量晶圆为底座。",
+        metrics: "300mm 出货、客户认证、产能利用率",
+        score: 4
+      },
+      {
+        name: "上海新阳 / 雅克科技 / 南大光电",
+        market: "A股",
+        category: "材料/基板",
+        mapping: ["湿化学品/前驱体/光刻胶"],
+        reason: "材料国产化是供应安全的关键。先进制程和先进封装都会拉动电子化学品、前驱体、光刻胶和配套材料。",
+        metrics: "先进客户认证、新品放量、进口替代比例",
+        score: 4
+      },
+      {
+        name: "深南电路 / 兴森科技 / 生益科技",
+        market: "A股",
+        category: "材料/基板",
+        mapping: ["载板/PCB/覆铜板", "高速互连"],
+        reason: "AI 服务器、封装载板、高速 PCB 和低损耗材料直接影响系统外 τ，是从芯片到系统的关键连接层。",
+        metrics: "ABF/BT 载板产能、高速材料认证、AI 服务器客户",
+        score: 4
+      },
+      {
+        name: "澜起科技",
+        market: "A股",
+        category: "存储/互连",
+        mapping: ["内存接口", "CXL/互连"],
+        reason: "数据搬运和内存访问延迟是 AI 系统的核心瓶颈。内存接口、互连芯片和服务器平台芯片会因系统级 τ 优化受益。",
+        metrics: "DDR5/PCIe/CXL 产品、服务器客户、AI 平台渗透",
+        score: 5
+      },
+      {
+        name: "兆易创新",
+        market: "A股",
+        category: "存储/互连",
+        mapping: ["存储/MCU", "本土生态"],
+        reason: "虽然不是高带宽内存主线，但本土存储、控制和边缘计算生态完善度提高，会受益于国产系统平台扩张。",
+        metrics: "存储产品结构、车规/工控客户、MCU 生态",
+        score: 3
+      },
+      {
+        name: "中际旭创 / 新易盛 / 天孚通信 / 光迅科技",
+        market: "A股",
+        category: "存储/互连",
+        mapping: ["光模块/光器件", "集群互连"],
+        reason: "AI 集群的系统 τ 很大部分来自跨服务器通信。高速光模块和光器件是算力集群扩张的直接受益环节。",
+        metrics: "800G/1.6T 出货、国内 AI 客户、硅光/相干方案",
+        score: 4
+      },
+      {
+        name: "沪电股份 / 中石科技 / 飞荣达",
+        market: "A股",
+        category: "存储/互连",
+        mapping: ["高速 PCB/散热", "系统工程"],
+        reason: "高速 PCB、散热材料、导热方案和电源完整性是 AI 服务器性能释放的底层约束，系统级优化会提高这些环节价值。",
+        metrics: "AI 服务器 PCB、液冷/导热材料订单、头部客户认证",
+        score: 4
+      },
+      {
+        name: "TSMC / Samsung / Intel Foundry",
+        market: "全球",
+        category: "全球",
+        mapping: ["先进制造", "3D 集成"],
+        reason: "全球代工龙头同时布局先进制程和 2.5D/3D 封装。韬定律强化的方向，本质上与全球后摩尔路线同频。",
+        metrics: "CoWoS/3DFabric/Foveros 产能、先进节点资本开支、AI 客户需求",
+        score: 5
+      },
+      {
+        name: "ASE / Amkor",
+        market: "全球",
+        category: "全球",
+        mapping: ["OSAT", "先进封装"],
+        reason: "全球封测龙头受益于 chiplet、系统级封装和 AI 芯片需求。中国路线强化先进封装重要性，也会提高全球封测景气度。",
+        metrics: "先进封装收入、HPC 客户、资本开支",
+        score: 5
+      },
+      {
+        name: "Cadence / Synopsys / Siemens EDA / Ansys",
+        market: "全球",
+        category: "全球",
+        mapping: ["EDA", "多物理场仿真"],
+        reason: "3DIC 和系统级 τ 优化提高 EDA 与仿真工具价值。即使中国推进国产替代，全球工具链仍是行业标杆。",
+        metrics: "3DIC 工具收入、AI 设计工具、出口管制变化",
+        score: 5
+      },
+      {
+        name: "Applied Materials / Lam / KLA / ASML / Besi",
+        market: "全球",
+        category: "全球",
+        mapping: ["设备", "量测/键合"],
+        reason: "前道、量测、封装键合和工艺控制仍是全球半导体先进化的基础。韬定律不会降低设备重要性，而是扩大设备应用场景。",
+        metrics: "先进封装设备订单、量测需求、对华出口限制",
+        score: 4
+      }
+    ];
+
+    const badgeClass = value => {
+      if (value.includes("EDA") || value.includes("架构") || value.includes("IP")) return "blue";
+      if (value.includes("封装") || value.includes("3D") || value.includes("Chiplet")) return "green";
+      if (value.includes("制造") || value.includes("设备") || value.includes("材料")) return "gold";
+      return "red";
+    };
+
+    function renderBeneficiaries() {
+      const filter = document.querySelector(".segmented button.active").dataset.filter;
+      const q = document.getElementById("companySearch").value.trim().toLowerCase();
+      const rows = beneficiaries.filter(item => {
+        const text = [item.name, item.market, item.category, item.mapping.join(" "), item.reason, item.metrics].join(" ").toLowerCase();
+        const passFilter = filter === "all" || item.category === filter;
+        const passSearch = !q || text.includes(q);
+        return passFilter && passSearch;
+      });
+      document.getElementById("beneficiaryBody").innerHTML = rows.map(item => `
+        <tr>
+          <td><span class="company">${item.name}</span><span class="badge">${item.market}</span></td>
+          <td><span class="badge ${badgeClass(item.category)}">${item.category}</span></td>
+          <td>${item.mapping.map(x => `<span class="badge ${badgeClass(x)}">${x}</span>`).join("")}</td>
+          <td>${item.reason}</td>
+          <td>${item.metrics}</td>
+          <td>
+            <span class="score">${item.score}/5</span>
+            <div class="score-bar" aria-hidden="true"><span style="width:${item.score / 5 * 100}%"></span></div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".segmented button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".segmented button").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderBeneficiaries();
+      });
+    });
+    document.getElementById("companySearch").addEventListener("input", renderBeneficiaries);
+    renderBeneficiaries();
+  </script>
+</body>
+</html>
